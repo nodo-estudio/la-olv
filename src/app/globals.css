@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Paleta inspirada en los tintes naturales de los tejidos criollos:
+   nogal, algarrobo, remolacha, yerba y lana cruda. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-noche: #17110c;
+  --color-nogal: #2a1d14;
+  --color-tierra: #7a4a2b;
+  --color-algarrobo: #d0913a;
+  --color-remolacha: #a32f3f;
+  --color-yerba: #6b7440;
+  --color-crema: #f4ecdc;
+  --color-lana: #fbf7ef;
+
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-fraunces);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-crema);
+  color: var(--color-noche);
+}
+
+::selection {
+  background: var(--color-algarrobo);
+  color: var(--color-noche);
+}
+
+/* Textura de grano sutil para los fondos oscuros */
+.grano {
+  position: relative;
+  isolation: isolate;
+}
+.grano::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aparecer {
+    animation: aparecer 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .aparecer-2 {
+    animation-delay: 0.15s;
+  }
+  .aparecer-3 {
+    animation-delay: 0.3s;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
