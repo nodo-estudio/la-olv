@@ -45,6 +45,9 @@ export const shows: Show[] = [];
 
 export const contacto = {
   email: "laolvidadafolklore@gmail.com",
+  // Clave de Web3Forms: con ella el formulario envía directo al email.
+  // Vacía = el formulario abre el correo de quien escribe.
+  web3formsKey: "",
   instagram: {
     usuario: "@laolvidada.folk",
     url: "https://www.instagram.com/laolvidada.folk",

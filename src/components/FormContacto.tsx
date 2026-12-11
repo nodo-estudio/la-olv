@@ -2,17 +2,19 @@
 
 import { useState, type FormEvent } from "react";
 
-/**
- * Formulario sin backend: arma un mail con los datos y abre
- * el cliente de correo de quien escribe. Se puede conectar
- * más adelante a un servicio de envío (Resend, Formspree, etc.).
- */
-export function FormContacto({ email }: { email: string }) {
-  const [enviado, setEnviado] = useState(false);
+type Estado = "inicial" | "enviando" | "ok" | "error" | "correo";
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+/**
+ * Con `accessKey` (Web3Forms) el mensaje se envía directo al email de la banda.
+ * Sin clave, arma el mail y abre el programa de correo de quien escribe.
+ */
+export function FormContacto({ email, accessKey }: { email: string; accessKey?: string }) {
+  const [estado, setEstado] = useState<Estado>("inicial");
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const d = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const d = new FormData(form);
     const asunto = `Consulta web · ${d.get("motivo")} · ${d.get("nombre")}`;
     const cuerpo = [
       `Nombre: ${d.get("nombre")}`,
@@ -22,8 +24,41 @@ export function FormContacto({ email }: { email: string }) {
       "",
       `${d.get("mensaje")}`,
     ].join("\n");
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
-    setEnviado(true);
+
+    if (!accessKey) {
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+      setEstado("correo");
+      return;
+    }
+
+    setEstado("enviando");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: asunto,
+          from_name: "Web La Olvidada",
+          replyto: d.get("email"),
+          name: d.get("nombre"),
+          email: d.get("email"),
+          motivo: d.get("motivo"),
+          fecha_del_evento: d.get("fecha") || "-",
+          message: d.get("mensaje"),
+          botcheck: d.get("botcheck") ? true : "",
+        }),
+      });
+      const json = await res.json().catch(() => null);
+      if (res.ok && json?.success) {
+        setEstado("ok");
+        form.reset();
+      } else {
+        setEstado("error");
+      }
+    } catch {
+      setEstado("error");
+    }
   }
 
   const campo =
@@ -31,6 +66,8 @@ export function FormContacto({ email }: { email: string }) {
 
   return (
     <form onSubmit={onSubmit} className="grid gap-4 text-crema/80 sm:grid-cols-2">
+      {/* trampa anti-spam: las personas no la ven */}
+      <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
       <label className="grid gap-1.5 text-sm font-medium">
         Nombre
         <input name="nombre" required autoComplete="name" className={campo} placeholder="Tu nombre" />
@@ -65,15 +102,24 @@ export function FormContacto({ email }: { email: string }) {
       <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
         <button
           type="submit"
-          className="rounded-full bg-oro px-7 py-3 font-semibold text-negro transition hover:bg-brillo"
+          disabled={estado === "enviando"}
+          className="rounded-full bg-oro px-7 py-3 font-semibold text-negro transition hover:bg-brillo disabled:opacity-60"
         >
-          Enviar consulta
+          {estado === "enviando" ? "Enviando…" : "Enviar consulta"}
         </button>
-        {enviado && (
-          <p className="text-sm text-crema/70" role="status">
-            Se abrió tu correo con el mensaje listo para enviar.
-          </p>
-        )}
+        <p className="text-sm text-crema/70" role="status" aria-live="polite">
+          {estado === "ok" && "¡Gracias! Recibimos tu consulta y te respondemos a la brevedad."}
+          {estado === "correo" && "Se abrió tu correo con el mensaje listo para enviar."}
+          {estado === "error" && (
+            <>
+              No se pudo enviar. Escribinos a{" "}
+              <a href={`mailto:${email}`} className="text-brillo underline">
+                {email}
+              </a>
+              .
+            </>
+          )}
+        </p>
       </div>
     </form>
   );
