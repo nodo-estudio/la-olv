@@ -25,11 +25,11 @@ export type Integrante = {
 // Si a alguien le falta la foto, se muestra "Foto próximamente".
 // Para agregar una: guardala en public/fotos, importala arriba y sumala acá.
 export const integrantes: Integrante[] = [
-  { nombre: "Daniela Asstete", instrumento: "Flauta traversa", foto: daniela },
-  { nombre: "Gastón Lell", instrumento: "Bandoneón", foto: gaston },
+  { nombre: "Daniela Astete", instrumento: "Flauta traversa", foto: daniela },
   { nombre: "Brian Ferrin", instrumento: "Guitarra eléctrica y voz", foto: brian },
-  { nombre: "Mauricio Godoy", instrumento: "Guitarra", foto: mauricio },
   { nombre: "Franco Medina", instrumento: "Percusión", foto: franco },
+  { nombre: "Mauricio Godoy", instrumento: "Guitarra", foto: mauricio },
+  { nombre: "Gastón Lell", instrumento: "Bandoneón", foto: gaston },
 ];
 
 export type Show = {

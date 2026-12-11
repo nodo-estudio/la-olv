@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { FormContacto } from "@/components/FormContacto";
+import { Ilustracion } from "@/components/Ilustracion";
 import { Meandro } from "@/components/Meandro";
 import { Nav } from "@/components/Nav";
 import { banda, contacto, integrantes, shows } from "@/data/banda";
 import logo from "../../public/logo.png";
-import instrumentos from "../../public/fotos/instrumentos.jpg";
 
 function Etiqueta({ children }: { children: React.ReactNode }) {
   return <p className="font-script text-4xl leading-none text-brillo sm:text-5xl">{children}</p>;
@@ -51,20 +51,14 @@ export default function Home() {
 
             <div className="aparecer aparecer-2 relative mx-auto w-full max-w-sm md:max-w-none">
               <div className="overflow-hidden rounded-t-full border border-oro/50 p-2">
-                <Image
-                  src={instrumentos}
-                  alt="Bandoneón, flauta traversa, guitarra y palillos de batería"
-                  preload
-                  sizes="(min-width: 768px) 45vw, 90vw"
-                  className="aspect-[4/5] w-full rounded-t-full object-cover"
-                />
+                <Ilustracion className="block aspect-[4/5] w-full rounded-t-full" />
               </div>
               <Image
                 src={logo}
                 alt={`Logo de ${banda.nombre}`}
                 width={180}
                 height={180}
-                className="absolute -bottom-8 -left-6 w-32 rounded-full shadow-[0_0_60px_rgba(236,212,138,0.25)] sm:w-44"
+                className="absolute -top-4 -left-2 w-24 sm:-left-10 sm:w-40 rounded-full shadow-[0_0_60px_rgba(236,212,138,0.25)] sm:w-44"
               />
             </div>
           </div>
@@ -129,7 +123,7 @@ export default function Home() {
               <h2 className="mt-4 font-display text-4xl font-medium text-marfil sm:text-6xl">Integrantes</h2>
             </div>
 
-            <ul className="mt-16 grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-5">
+            <ul className="mx-auto mt-16 grid max-w-xs grid-cols-1 gap-x-5 gap-y-12 sm:max-w-none sm:grid-cols-3 lg:grid-cols-5">
               {integrantes.map((m) => (
                 <li key={m.nombre} className="group text-center">
                   <div className="rounded-t-full border border-oro/40 p-1.5 transition group-hover:border-brillo">
@@ -139,7 +133,7 @@ export default function Home() {
                           src={m.foto}
                           alt={`${m.nombre}, ${m.instrumento.toLowerCase()}`}
                           fill
-                          sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
+                          sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 320px"
                           className="object-cover grayscale transition duration-500 group-hover:scale-105 group-hover:grayscale-0"
                         />
                       ) : (
