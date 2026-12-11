@@ -254,19 +254,6 @@ export default function Home() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs uppercase tracking-[0.3em] text-oro">WhatsApp</dt>
-                  <dd>
-                    <a
-                      href={`https://wa.me/${contacto.whatsapp}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-display text-2xl text-marfil hover:text-brillo"
-                    >
-                      {contacto.telefono}
-                    </a>
-                  </dd>
-                </div>
-                <div>
                   <dt className="text-xs uppercase tracking-[0.3em] text-oro">Instagram</dt>
                   <dd>
                     <a
