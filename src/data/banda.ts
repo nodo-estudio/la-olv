@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 import brian from "../../public/fotos/brian.jpg";
 import daniela from "../../public/fotos/daniela.jpg";
 import gaston from "../../public/fotos/gaston.jpg";
+import mauricio from "../../public/fotos/mauricio.jpg";
 
 export const banda = {
   nombre: "La Olvidada",
@@ -26,7 +27,7 @@ export const integrantes: Integrante[] = [
   { nombre: "Daniela Asstete", instrumento: "Flauta traversa", foto: daniela },
   { nombre: "Gastón Lell", instrumento: "Bandoneón", foto: gaston },
   { nombre: "Brian Ferrin", instrumento: "Guitarra eléctrica y voz", foto: brian },
-  { nombre: "Mauricio Godoy", instrumento: "Guitarra" },
+  { nombre: "Mauricio Godoy", instrumento: "Guitarra", foto: mauricio },
   { nombre: "Franco Medina", instrumento: "Percusión" },
 ];
 
