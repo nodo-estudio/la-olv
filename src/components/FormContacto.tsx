@@ -62,21 +62,21 @@ export function FormContacto({ email, accessKey }: { email: string; accessKey?: 
   }
 
   const campo =
-    "w-full rounded-xl border border-crema/15 bg-negro/60 px-4 py-3 text-crema placeholder:text-crema/35 outline-none transition [color-scheme:dark] focus:border-oro focus:ring-2 focus:ring-oro/25";
+    "block w-full min-w-0 max-w-full rounded-xl border border-crema/15 bg-negro/60 px-4 py-3 text-crema placeholder:text-crema/35 outline-none transition [color-scheme:dark] focus:border-oro focus:ring-2 focus:ring-oro/25";
 
   return (
     <form onSubmit={onSubmit} className="grid gap-4 text-crema/80 sm:grid-cols-2">
       {/* trampa anti-spam: las personas no la ven */}
       <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
-      <label className="grid gap-1.5 text-sm font-medium">
+      <label className="grid min-w-0 gap-1.5 text-sm font-medium">
         Nombre
         <input name="nombre" required autoComplete="name" className={campo} placeholder="Tu nombre" />
       </label>
-      <label className="grid gap-1.5 text-sm font-medium">
+      <label className="grid min-w-0 gap-1.5 text-sm font-medium">
         Email
         <input name="email" type="email" required autoComplete="email" className={campo} placeholder="vos@mail.com" />
       </label>
-      <label className="grid gap-1.5 text-sm font-medium">
+      <label className="grid min-w-0 gap-1.5 text-sm font-medium">
         Motivo
         <select name="motivo" className={campo} defaultValue="Contratación">
           <option>Contratación</option>
@@ -85,11 +85,11 @@ export function FormContacto({ email, accessKey }: { email: string; accessKey?: 
           <option>Otro</option>
         </select>
       </label>
-      <label className="grid gap-1.5 text-sm font-medium">
+      <label className="grid min-w-0 gap-1.5 text-sm font-medium">
         Fecha del evento <span className="sr-only">(opcional)</span>
-        <input name="fecha" type="date" className={campo} />
+        <input name="fecha" type="date" className={`${campo} campo-fecha`} />
       </label>
-      <label className="grid gap-1.5 text-sm font-medium sm:col-span-2">
+      <label className="grid min-w-0 gap-1.5 text-sm font-medium sm:col-span-2">
         Mensaje
         <textarea
           name="mensaje"

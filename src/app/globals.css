@@ -93,3 +93,15 @@ body {
     transform: rotate(360deg);
   }
 }
+
+/* Safari en iPhone le da al campo de fecha un ancho mínimo propio
+   que lo hace salirse del contenedor. */
+.campo-fecha {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 3.125rem;
+}
+.campo-fecha::-webkit-date-and-time-value {
+  text-align: left;
+  margin: 0;
+}
