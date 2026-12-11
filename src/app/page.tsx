@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { FormContacto } from "@/components/FormContacto";
-import { Ilustracion } from "@/components/Ilustracion";
 import { Meandro } from "@/components/Meandro";
 import { Nav } from "@/components/Nav";
 import { banda, contacto, integrantes, shows } from "@/data/banda";
+import ilustracion from "../../public/fotos/ilustracion.jpg";
 import logo from "../../public/logo.png";
 
 function Etiqueta({ children }: { children: React.ReactNode }) {
@@ -51,14 +51,20 @@ export default function Home() {
 
             <div className="aparecer aparecer-2 relative mx-auto w-full max-w-sm md:max-w-none">
               <div className="overflow-hidden rounded-t-full border border-oro/50 p-2">
-                <Ilustracion className="block aspect-[4/5] w-full rounded-t-full" />
+                <Image
+                  src={ilustracion}
+                  alt="Ilustración de bandoneón, flauta traversa, guitarra y palillos"
+                  preload
+                  sizes="(min-width: 768px) 45vw, 90vw"
+                  className="aspect-[4/5] w-full rounded-t-full object-cover"
+                />
               </div>
               <Image
                 src={logo}
                 alt={`Logo de ${banda.nombre}`}
                 width={180}
                 height={180}
-                className="absolute -top-4 -left-2 w-24 sm:-left-10 sm:w-40 rounded-full shadow-[0_0_60px_rgba(236,212,138,0.25)] sm:w-44"
+                className="absolute -bottom-8 -left-6 w-32 rounded-full shadow-[0_0_60px_rgba(236,212,138,0.25)] sm:w-44"
               />
             </div>
           </div>
