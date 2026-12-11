@@ -17,13 +17,41 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  scrollbar-color: var(--color-madera) var(--color-negro);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+:root {
+  /* Curvas propias: las de CSS por defecto son demasiado blandas */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 body {
   background: var(--color-negro);
   color: var(--color-crema);
+}
+
+input,
+textarea {
+  caret-color: var(--color-oro);
+}
+
+/* Foco visible y del mismo dorado para teclado */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-brillo);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 ::selection {
@@ -33,7 +61,13 @@ body {
 
 /* Texto dorado con brillo, como el borde del logo */
 .texto-oro {
-  background: linear-gradient(100deg, #a8833a 0%, #ecd48a 35%, #c9a54e 55%, #f6e3a6 70%, #a8833a 100%);
+  /* Dos capas: una banda de luz (para el destello) sobre el degradé dorado */
+  background-image:
+    linear-gradient(100deg, transparent 42%, rgba(255, 246, 214, 0.9) 50%, transparent 58%),
+    linear-gradient(100deg, #a8833a 0%, #ecd48a 35%, #c9a54e 55%, #f6e3a6 70%, #a8833a 100%);
+  background-size: 250% 100%, 100% 100%;
+  background-position: 0 0, 0 0;
+  background-repeat: no-repeat;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -62,38 +96,6 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .aparecer {
-    animation: aparecer 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-  .aparecer-2 {
-    animation-delay: 0.15s;
-  }
-  .aparecer-3 {
-    animation-delay: 0.3s;
-  }
-  .girar-lento {
-    animation: girar 90s linear infinite;
-  }
-}
-
-@keyframes aparecer {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes girar {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 /* Safari en iPhone le da al campo de fecha un ancho mínimo propio
    que lo hace salirse del contenedor. */
 .campo-fecha {
@@ -104,4 +106,151 @@ body {
 .campo-fecha::-webkit-date-and-time-value {
   text-align: left;
   margin: 0;
+}
+
+/* ───── Interacción ───── */
+
+/* Botones y enlaces con forma de botón: respuesta al presionar */
+.presionable {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+.presionable:active {
+  transform: scale(0.97);
+}
+
+/* Cambios de color en enlaces de texto */
+.enlace {
+  transition: color 200ms ease;
+}
+
+/* Foto de integrante: color y un acercamiento leve al pasar el mouse */
+.foto-integrante {
+  transition:
+    filter 300ms var(--ease-out),
+    transform 300ms var(--ease-out);
+}
+
+/* Menú móvil: entra desde arriba en lugar de aparecer de golpe */
+.menu-movil {
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* Mensaje del formulario */
+.aviso {
+  transition: opacity 250ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+/* ───── Entrada de la portada (único momento con animación propia) ─────
+   1. El arco se descubre de abajo hacia arriba, como un telón.
+   2. El texto aparece enfocándose.
+   3. El logo se asienta sobre el arco.
+   4. Un brillo cruza una vez el nombre dorado, como las luces del logo. */
+@media (prefers-reduced-motion: no-preference) {
+  .entrada-arco {
+    animation: telon 1100ms var(--ease-out) both;
+  }
+  .entrada-texto {
+    animation: enfoque 700ms var(--ease-out) both;
+    animation-delay: var(--retraso, 0ms);
+  }
+  .entrada-logo {
+    animation: asentar 600ms var(--ease-out) 700ms both;
+  }
+  .brillo-oro {
+    animation:
+      enfoque 700ms var(--ease-out) 80ms both,
+      destello 1600ms var(--ease-in-out) 900ms both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrada-arco,
+  .entrada-texto,
+  .entrada-logo,
+  .brillo-oro {
+    animation: aparecer-suave 300ms ease both;
+  }
+}
+
+@keyframes telon {
+  from {
+    clip-path: inset(100% 0 0 0 round 999px 999px 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 999px 999px 0 0);
+  }
+}
+@keyframes enfoque {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+@keyframes asentar {
+  from {
+    opacity: 0;
+    transform: scale(0.92) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes destello {
+  from {
+    background-position: 100% 0, 0 0;
+  }
+  to {
+    background-position: 0 0, 0 0;
+  }
+}
+@keyframes aparecer-suave {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ───── Integrantes: aparecen como lista, uno tras otro ─────
+   Sin JavaScript se ven igual: el estado oculto solo existe
+   cuando el script marca la lista como pendiente. */
+[data-revelar="pendiente"] > * {
+  opacity: 0;
+  transform: translateY(14px);
+}
+[data-revelar="visible"] > * {
+  transition:
+    opacity 500ms var(--ease-out),
+    transform 500ms var(--ease-out);
+}
+[data-revelar="visible"] > :nth-child(2) { transition-delay: 60ms; }
+[data-revelar="visible"] > :nth-child(3) { transition-delay: 110ms; }
+[data-revelar="visible"] > :nth-child(4) { transition-delay: 150ms; }
+[data-revelar="visible"] > :nth-child(5) { transition-delay: 180ms; }
+@media (prefers-reduced-motion: reduce) {
+  [data-revelar="pendiente"] > * {
+    transform: none;
+  }
+  [data-revelar="visible"] > * {
+    transition: opacity 300ms ease;
+    transition-delay: 0ms !important;
+  }
 }

@@ -62,7 +62,7 @@ export function FormContacto({ email, accessKey }: { email: string; accessKey?: 
   }
 
   const campo =
-    "block w-full min-w-0 max-w-full rounded-xl border border-crema/15 bg-negro/60 px-4 py-3 text-crema placeholder:text-crema/35 outline-none transition [color-scheme:dark] focus:border-oro focus:ring-2 focus:ring-oro/25";
+    "block w-full min-w-0 max-w-full rounded-xl border border-crema/15 bg-negro/60 px-4 py-3 text-crema placeholder:text-crema/55 outline-none transition-[border-color,box-shadow] duration-200 [color-scheme:dark] focus:border-oro focus:ring-2 focus:ring-oro/25 focus-visible:outline-none";
 
   return (
     <form onSubmit={onSubmit} className="grid gap-4 text-crema/80 sm:grid-cols-2">
@@ -103,11 +103,11 @@ export function FormContacto({ email, accessKey }: { email: string; accessKey?: 
         <button
           type="submit"
           disabled={estado === "enviando"}
-          className="rounded-full bg-oro px-7 py-3 font-semibold text-negro transition hover:bg-brillo disabled:opacity-60"
+          className="presionable rounded-full bg-oro px-7 py-3 font-semibold text-negro hover:bg-brillo disabled:opacity-60"
         >
           {estado === "enviando" ? "Enviando…" : "Enviar consulta"}
         </button>
-        <p className="text-sm text-crema/70" role="status" aria-live="polite">
+        <p key={estado} className="aviso text-sm text-crema/70" role="status" aria-live="polite">
           {estado === "ok" && "¡Gracias! Recibimos tu consulta y te respondemos a la brevedad."}
           {estado === "correo" && "Se abrió tu correo con el mensaje listo para enviar."}
           {estado === "error" && (

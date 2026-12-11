@@ -39,7 +39,7 @@ export function Nav({ nombre }: { nombre: string }) {
         <ul className="hidden items-center gap-8 text-sm font-medium md:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="text-crema/75 transition hover:text-brillo">
+              <a href={l.href} className="enlace text-crema/75 hover:text-brillo">
                 {l.label}
               </a>
             </li>
@@ -47,7 +47,7 @@ export function Nav({ nombre }: { nombre: string }) {
           <li>
             <a
               href="#contacto"
-              className="rounded-full border border-oro px-5 py-2 text-brillo transition hover:bg-oro hover:text-negro"
+              className="presionable rounded-full border border-oro px-5 py-2 text-brillo hover:bg-oro hover:text-negro"
             >
               Contratanos
             </a>
@@ -62,24 +62,24 @@ export function Nav({ nombre }: { nombre: string }) {
           onClick={() => setAbierto((v) => !v)}
         >
           <span
-            className="block h-0.5 w-6 bg-crema transition"
+            className="block h-0.5 w-6 bg-crema transition-transform duration-200 ease-[var(--ease-out)]"
             style={abierto ? { transform: "translateY(4px) rotate(45deg)" } : undefined}
           />
           <span
-            className="mt-1.5 block h-0.5 w-6 bg-crema transition"
+            className="mt-1.5 block h-0.5 w-6 bg-crema transition-transform duration-200 ease-[var(--ease-out)]"
             style={abierto ? { transform: "translateY(-4px) rotate(-45deg)" } : undefined}
           />
         </button>
       </nav>
 
       {abierto && (
-        <ul className="flex flex-col px-6 pb-6 md:hidden">
+        <ul className="menu-movil flex flex-col px-6 pb-6 md:hidden">
           {links.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
                 onClick={() => setAbierto(false)}
-                className="block py-3 font-display text-3xl text-crema"
+                className="enlace block py-3 font-display text-3xl text-crema hover:text-brillo"
               >
                 {l.label}
               </a>

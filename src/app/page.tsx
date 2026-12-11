@@ -2,6 +2,7 @@ import Image from "next/image";
 import { FormContacto } from "@/components/FormContacto";
 import { Meandro } from "@/components/Meandro";
 import { Nav } from "@/components/Nav";
+import { Revelar } from "@/components/Revelar";
 import { banda, contacto, integrantes, shows } from "@/data/banda";
 import ilustracion from "../../public/fotos/ilustracion.jpg";
 import logo from "../../public/logo.png";
@@ -24,33 +25,33 @@ export default function Home() {
           />
           <div className="relative mx-auto grid min-h-[100svh] max-w-6xl items-center gap-14 px-6 pt-28 pb-20 md:grid-cols-[1.15fr_1fr] md:pt-24">
             <div>
-              <p className="aparecer text-xs font-semibold uppercase tracking-[0.35em] text-oro">
+              <p className="entrada-texto text-xs font-semibold uppercase tracking-[0.35em] text-oro">
                 Folklore · {banda.origen}
               </p>
-              <h1 className="aparecer aparecer-2 mt-6 font-script text-[clamp(4.5rem,13vw,9.5rem)] leading-[0.9] texto-oro pb-4">
+              <h1 className="brillo-oro mt-6 font-script text-[clamp(4.5rem,13vw,9.5rem)] leading-[0.9] texto-oro pb-4">
                 {banda.nombre}
               </h1>
-              <p className="aparecer aparecer-3 mt-4 max-w-lg font-display text-2xl leading-snug text-crema/85 sm:text-3xl">
+              <p style={{ "--retraso": "160ms" } as React.CSSProperties} className="entrada-texto mt-4 max-w-lg font-display text-2xl leading-snug text-crema/85 sm:text-3xl">
                 Folklore argentino de raíz, con un sonido moderno.
               </p>
-              <div className="aparecer aparecer-3 mt-10 flex flex-wrap gap-4">
+              <div style={{ "--retraso": "260ms" } as React.CSSProperties} className="entrada-texto mt-10 flex flex-wrap gap-4">
                 <a
                   href="#integrantes"
-                  className="rounded-full bg-oro px-7 py-3 font-semibold text-negro transition hover:bg-brillo"
+                  className="rounded-full bg-oro px-7 py-3 font-semibold text-negro presionable hover:bg-brillo"
                 >
                   Conocé la banda
                 </a>
                 <a
                   href="#contacto"
-                  className="rounded-full border border-crema/30 px-7 py-3 font-semibold text-crema transition hover:border-oro hover:text-brillo"
+                  className="rounded-full border border-crema/30 px-7 py-3 font-semibold text-crema presionable hover:border-oro hover:text-brillo"
                 >
                   Contratanos
                 </a>
               </div>
             </div>
 
-            <div className="aparecer aparecer-2 relative mx-auto w-full max-w-sm md:max-w-none">
-              <div className="overflow-hidden rounded-t-full border border-oro/50 p-2">
+            <div className="relative mx-auto w-full max-w-sm md:max-w-none">
+              <div className="entrada-arco overflow-hidden rounded-t-full border border-oro/50 p-2">
                 <Image
                   src={ilustracion}
                   alt="Ilustración de bandoneón, flauta traversa, guitarra y palillos"
@@ -64,7 +65,7 @@ export default function Home() {
                 alt={`Logo de ${banda.nombre}`}
                 width={180}
                 height={180}
-                className="absolute -bottom-8 -left-6 w-32 rounded-full shadow-[0_0_60px_rgba(236,212,138,0.25)] sm:w-44"
+                className="entrada-logo absolute -bottom-8 -left-6 w-32 rounded-full shadow-[0_18px_40px_-12px_rgba(0,0,0,0.7)] sm:w-44"
               />
             </div>
           </div>
@@ -95,13 +96,13 @@ export default function Home() {
                   { v: "Chubut", e: "Comodoro Rivadavia", ancho: true },
                 ].map((d) => (
                   <div key={d.e} className={`bg-madera/90 p-6 ${d.ancho ? "col-span-2" : ""}`}>
-                    <dt className="text-xs uppercase tracking-[0.3em] text-crema/70">{d.e}</dt>
+                    <dt className="text-xs uppercase tracking-[0.3em] text-crema/85">{d.e}</dt>
                     <dd className="mt-1 font-display text-5xl text-brillo">{d.v}</dd>
                   </div>
                 ))}
               </dl>
               <div>
-                <h3 className="text-xs font-semibold uppercase tracking-[0.3em] text-crema/70">
+                <h3 className="text-xs font-semibold uppercase tracking-[0.3em] text-crema/85">
                   Lo que tocamos
                 </h3>
                 <ul className="mt-4 flex flex-wrap gap-2">
@@ -129,10 +130,10 @@ export default function Home() {
               <h2 className="mt-4 font-display text-4xl font-medium text-marfil sm:text-6xl">Integrantes</h2>
             </div>
 
-            <ul className="mx-auto mt-16 grid max-w-xs grid-cols-1 gap-x-5 gap-y-12 sm:max-w-none sm:grid-cols-3 lg:grid-cols-5">
+            <Revelar className="mx-auto mt-16 grid max-w-xs grid-cols-1 gap-x-5 gap-y-12 sm:max-w-none sm:grid-cols-3 lg:grid-cols-5">
               {integrantes.map((m) => (
                 <li key={m.nombre} className="group text-center">
-                  <div className="rounded-t-full border border-oro/40 p-1.5 transition group-hover:border-brillo">
+                  <div className="rounded-t-full border border-oro/40 p-1.5 transition-colors duration-300 group-hover:border-brillo">
                     <div className="relative aspect-[4/5] overflow-hidden rounded-t-full">
                       {m.foto ? (
                         <Image
@@ -140,12 +141,12 @@ export default function Home() {
                           alt={`${m.nombre}, ${m.instrumento.toLowerCase()}`}
                           fill
                           sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 320px"
-                          className="object-cover grayscale transition duration-500 group-hover:scale-105 group-hover:grayscale-0"
+                          className="foto-integrante object-cover grayscale group-hover:scale-[1.04] group-hover:grayscale-0"
                         />
                       ) : (
                         <div className="madera flex h-full flex-col items-center justify-center gap-3 p-4">
                           <Image src={logo} alt="" width={72} height={72} className="rounded-full opacity-70" />
-                          <span className="text-xs uppercase tracking-[0.25em] text-crema/70">
+                          <span className="text-xs uppercase tracking-[0.25em] text-crema/85">
                             Foto próximamente
                           </span>
                         </div>
@@ -156,7 +157,7 @@ export default function Home() {
                   <p className="mt-1 text-sm text-oro">{m.instrumento}</p>
                 </li>
               ))}
-            </ul>
+            </Revelar>
           </div>
         </section>
 
@@ -177,7 +178,7 @@ export default function Home() {
                   >
                     <span className="text-sm uppercase tracking-[0.25em] text-oro">{s.fecha}</span>
                     <div>
-                      <h3 className="font-display text-3xl text-marfil transition group-hover:text-brillo">
+                      <h3 className="enlace font-display text-3xl text-marfil group-hover:text-brillo">
                         {s.evento}
                       </h3>
                       {s.detalle && <p className="mt-2 text-crema/60">{s.detalle}</p>}
@@ -204,13 +205,13 @@ export default function Home() {
                       href={contacto.instagram.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-full bg-oro px-7 py-3 font-semibold text-negro transition hover:bg-brillo"
+                      className="rounded-full bg-oro px-7 py-3 font-semibold text-negro presionable hover:bg-brillo"
                     >
                       Seguinos en Instagram
                     </a>
                     <a
                       href="#contacto"
-                      className="rounded-full border border-crema/30 px-7 py-3 font-semibold text-crema transition hover:border-oro hover:text-brillo"
+                      className="rounded-full border border-crema/30 px-7 py-3 font-semibold text-crema presionable hover:border-oro hover:text-brillo"
                     >
                       Llevanos a tu peña
                     </a>
@@ -222,7 +223,7 @@ export default function Home() {
                     alt=""
                     width={260}
                     height={260}
-                    className="rounded-full shadow-[0_0_80px_rgba(0,0,0,0.5)]"
+                    className="rounded-full shadow-[0_24px_50px_-16px_rgba(0,0,0,0.65)]"
                   />
                 </div>
               </div>
@@ -248,7 +249,7 @@ export default function Home() {
                 <div>
                   <dt className="text-xs uppercase tracking-[0.3em] text-oro">Email</dt>
                   <dd>
-                    <a href={`mailto:${contacto.email}`} className="font-display text-2xl text-marfil hover:text-brillo">
+                    <a href={`mailto:${contacto.email}`} className="enlace font-display text-2xl text-marfil hover:text-brillo">
                       {contacto.email}
                     </a>
                   </dd>
@@ -260,7 +261,7 @@ export default function Home() {
                       href={contacto.instagram.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-display text-2xl text-marfil hover:text-brillo"
+                      className="enlace font-display text-2xl text-marfil hover:text-brillo"
                     >
                       {contacto.instagram.usuario}
                     </a>
@@ -290,7 +291,7 @@ export default function Home() {
             href={contacto.instagram.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-brillo"
+            className="enlace hover:text-brillo"
           >
             {contacto.instagram.usuario}
           </a>
