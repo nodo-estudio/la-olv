@@ -245,12 +245,3 @@ h3 {
 [data-revelar="visible"] > :nth-child(3) { transition-delay: 110ms; }
 [data-revelar="visible"] > :nth-child(4) { transition-delay: 150ms; }
 [data-revelar="visible"] > :nth-child(5) { transition-delay: 180ms; }
-@media (prefers-reduced-motion: reduce) {
-  [data-revelar="pendiente"] > * {
-    transform: none;
-  }
-  [data-revelar="visible"] > * {
-    transition: opacity 300ms ease;
-    transition-delay: 0ms !important;
-  }
-}

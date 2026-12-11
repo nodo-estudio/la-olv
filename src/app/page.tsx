@@ -7,8 +7,9 @@ import { banda, contacto, integrantes, shows } from "@/data/banda";
 import ilustracion from "../../public/fotos/ilustracion.jpg";
 import logo from "../../public/logo.png";
 
-function Etiqueta({ children }: { children: React.ReactNode }) {
-  return <p className="font-script text-4xl leading-none text-brillo sm:text-5xl">{children}</p>;
+const NUMEROS = ["Cero", "Un", "Dos", "Tres", "Cuatro", "Cinco", "Seis", "Siete", "Ocho", "Nueve", "Diez"];
+function numeroEnLetras(n: number) {
+  return NUMEROS[n] ?? String(n);
 }
 
 export default function Home() {
@@ -25,14 +26,14 @@ export default function Home() {
           />
           <div className="relative mx-auto grid min-h-[100svh] max-w-6xl items-center gap-14 px-6 pt-28 pb-20 md:grid-cols-[1.15fr_1fr] md:pt-24">
             <div>
-              <p className="entrada-texto text-xs font-semibold uppercase tracking-[0.35em] text-oro">
-                Folklore · {banda.origen}
-              </p>
-              <h1 className="brillo-oro mt-6 font-script text-[clamp(4.5rem,13vw,9.5rem)] leading-[0.9] texto-oro pb-4">
+              <h1 className="brillo-oro font-script text-[clamp(4.5rem,13vw,9.5rem)] leading-[0.9] texto-oro pb-4">
                 {banda.nombre}
               </h1>
               <p style={{ "--retraso": "160ms" } as React.CSSProperties} className="entrada-texto mt-4 max-w-lg font-display text-2xl leading-snug text-crema/85 sm:text-3xl">
                 Folklore argentino de raíz, con un sonido moderno.
+              </p>
+              <p style={{ "--retraso": "220ms" } as React.CSSProperties} className="entrada-texto mt-3 text-base text-crema/70">
+                Desde {banda.origen}.
               </p>
               <div style={{ "--retraso": "260ms" } as React.CSSProperties} className="entrada-texto mt-10 flex flex-wrap gap-4">
                 <a
@@ -77,8 +78,7 @@ export default function Home() {
         <section aria-labelledby="sobre" className="madera">
           <div className="mx-auto grid max-w-6xl gap-14 px-6 py-24 md:grid-cols-[1.2fr_1fr] md:py-32">
             <div>
-              <Etiqueta>Nuestra historia</Etiqueta>
-              <h2 id="sobre" className="mt-4 font-display text-4xl font-medium leading-tight text-marfil sm:text-6xl">
+              <h2 id="sobre" className="font-display text-4xl font-medium leading-tight text-marfil sm:text-6xl">
                 Un sonido nuevo para el folklore de siempre.
               </h2>
               <div className="mt-8 space-y-5 text-lg leading-relaxed text-crema/90">
@@ -89,18 +89,10 @@ export default function Home() {
             </div>
 
             <div className="flex flex-col justify-end gap-10">
-              <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-brillo/25 bg-brillo/25">
-                {[
-                  { v: banda.desde, e: "Desde" },
-                  { v: String(integrantes.length), e: "Músicos" },
-                  { v: "Chubut", e: "Comodoro Rivadavia", ancho: true },
-                ].map((d) => (
-                  <div key={d.e} className={`bg-madera/90 p-6 ${d.ancho ? "col-span-2" : ""}`}>
-                    <dt className="text-xs uppercase tracking-[0.3em] text-crema/85">{d.e}</dt>
-                    <dd className="mt-1 font-display text-5xl text-brillo">{d.v}</dd>
-                  </div>
-                ))}
-              </dl>
+              <p className="border-t border-brillo/30 pt-8 font-display text-3xl leading-snug text-marfil sm:text-4xl">
+                {numeroEnLetras(integrantes.length)} músicos tocando juntos desde{" "}
+                <span className="text-brillo">{banda.desde}</span>.
+              </p>
               <div>
                 <h3 className="text-xs font-semibold uppercase tracking-[0.3em] text-crema/85">
                   Lo que tocamos
@@ -126,8 +118,7 @@ export default function Home() {
         <section id="integrantes" className="grano bg-negro">
           <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
             <div className="text-center">
-              <Etiqueta>Quiénes somos</Etiqueta>
-              <h2 className="mt-4 font-display text-4xl font-medium text-marfil sm:text-6xl">Integrantes</h2>
+              <h2 className="font-display text-4xl font-medium text-marfil sm:text-6xl">Integrantes</h2>
             </div>
 
             <Revelar className="mx-auto mt-16 grid max-w-xs grid-cols-1 gap-x-5 gap-y-12 sm:max-w-none sm:grid-cols-3 lg:grid-cols-5">
@@ -166,8 +157,7 @@ export default function Home() {
         {/* ───────────── SHOWS ───────────── */}
         <section id="shows" className="bg-carbon">
           <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
-            <Etiqueta>En vivo</Etiqueta>
-            <h2 className="mt-4 font-display text-4xl font-medium text-marfil sm:text-6xl">Shows</h2>
+            <h2 className="font-display text-4xl font-medium text-marfil sm:text-6xl">Shows</h2>
 
             {shows.length > 0 ? (
               <ol className="mt-14 divide-y divide-crema/10 border-y border-crema/10">
@@ -190,14 +180,12 @@ export default function Home() {
             ) : (
               <div className="mt-14 grid overflow-hidden rounded-3xl border border-oro/30 md:grid-cols-[1.3fr_1fr]">
                 <div className="p-8 sm:p-12">
-                  <p className="text-xs font-semibold uppercase tracking-[0.3em] text-oro">
-                    Agenda en preparación
-                  </p>
-                  <p className="mt-5 font-display text-3xl leading-snug text-marfil sm:text-4xl">
+                  <p className="font-display text-3xl leading-snug text-marfil sm:text-4xl">
                     Desde {banda.desde} venimos tocando en peñas de Comodoro Rivadavia y la zona.
                   </p>
                   <p className="mt-5 text-lg text-crema/70">
-                    Muy pronto vas a encontrar acá nuestras presentaciones más importantes. Mientras tanto,
+                    Estamos preparando la agenda: muy pronto vas a encontrar acá nuestras presentaciones más
+                    importantes. Mientras tanto,
                     seguinos en Instagram para enterarte de las próximas fechas.
                   </p>
                   <div className="mt-8 flex flex-wrap gap-4">
@@ -237,8 +225,7 @@ export default function Home() {
         <section id="contacto" className="grano bg-negro">
           <div className="mx-auto grid max-w-6xl gap-14 px-6 py-24 md:grid-cols-[1fr_1.3fr] md:py-32">
             <div>
-              <Etiqueta>Contacto</Etiqueta>
-              <h2 className="mt-4 font-display text-4xl font-medium leading-tight text-marfil sm:text-6xl">
+              <h2 className="font-display text-4xl font-medium leading-tight text-marfil sm:text-6xl">
                 Llevemos el folklore a tu escenario.
               </h2>
               <p className="mt-6 text-lg text-crema/70">

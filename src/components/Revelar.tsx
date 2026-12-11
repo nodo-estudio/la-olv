@@ -13,6 +13,7 @@ export function Revelar({ className, children }: { className?: string; children:
   useEffect(() => {
     const el = ref.current;
     if (!el || !("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const r = el.getBoundingClientRect();
     if (r.top < window.innerHeight * 0.9) return; // ya visible: no esconder nada
 
