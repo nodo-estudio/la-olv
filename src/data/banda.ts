@@ -1,74 +1,52 @@
-// Contenido de la web. Todo lo que está acá es de ejemplo:
-// reemplazalo por la info real de la banda.
+import type { StaticImageData } from "next/image";
+import daniela from "../../public/fotos/daniela.jpg";
+import gaston from "../../public/fotos/gaston.jpg";
 
 export const banda = {
-  nombre: "La OLV",
-  bajada: "Folklore argentino de raíz, con pulso de hoy",
-  origen: "Argentina",
+  nombre: "La Olvidada",
+  origen: "Comodoro Rivadavia, Chubut",
+  desde: "2024",
   bio: [
-    "La OLV nace de rondas de guitarreada y peñas, con la idea de llevar el folklore argentino a escenarios nuevos sin perder la raíz.",
-    "Zambas, chacareras, chamamés y carnavalitos conviven con arreglos actuales, voces en armonía y una percusión que invita a bailar.",
+    "La Olvidada nace en Comodoro Rivadavia, Chubut, de la búsqueda de un sonido moderno para el folklore argentino.",
+    "Mezclamos lo tradicional con arreglos actuales: el bandoneón y la flauta traversa dialogan con la guitarra eléctrica, la guitarra criolla y la percusión, en zambas, chacareras, cuecas, escondidos y gatos.",
   ],
-  integrantes: [
-    { nombre: "Integrante 1", rol: "Voz y guitarra" },
-    { nombre: "Integrante 2", rol: "Bombo legüero" },
-    { nombre: "Integrante 3", rol: "Charango y vientos" },
-    { nombre: "Integrante 4", rol: "Violín y coros" },
-  ],
-  datos: [
-    { valor: "10", etiqueta: "años de camino" },
-    { valor: "+150", etiqueta: "presentaciones" },
-    { valor: "2", etiqueta: "discos editados" },
-  ],
-  ritmos: ["Zamba", "Chacarera", "Chamamé", "Carnavalito", "Gato", "Huayno"],
+  ritmos: ["Zamba", "Chacarera", "Cueca", "Escondido", "Gato"],
 };
+
+export type Integrante = {
+  nombre: string;
+  instrumento: string;
+  foto?: StaticImageData;
+};
+
+// Las fotos que faltan se muestran como "Foto próximamente".
+// Para agregar una: guardala en public/fotos, importala arriba y sumala acá.
+export const integrantes: Integrante[] = [
+  { nombre: "Daniela Asstete", instrumento: "Flauta traversa", foto: daniela },
+  { nombre: "Gastón Lell", instrumento: "Bandoneón", foto: gaston },
+  { nombre: "Brian Ferrin", instrumento: "Guitarra eléctrica y voz" },
+  { nombre: "Mauricio Godoy", instrumento: "Guitarra" },
+  { nombre: "Franco Medina", instrumento: "Percusión" },
+];
 
 export type Show = {
   fecha: string;
-  anio: string;
   evento: string;
   lugar: string;
-  detalle: string;
+  detalle?: string;
 };
 
-export const shows: Show[] = [
-  {
-    fecha: "Enero",
-    anio: "2026",
-    evento: "Festival Nacional de Folklore",
-    lugar: "Plaza Próspero Molina · Córdoba",
-    detalle: "Show central ante miles de personas en la noche de cierre.",
-  },
-  {
-    fecha: "Febrero",
-    anio: "2026",
-    evento: "Serenata de Carnaval",
-    lugar: "Plaza principal · Salta",
-    detalle: "Una noche de copleros, bagualas y carnavalitos.",
-  },
-  {
-    fecha: "Agosto",
-    anio: "2025",
-    evento: "Ciclo Peñas Urbanas",
-    lugar: "Centro Cultural · Buenos Aires",
-    detalle: "Presentación del segundo disco, con entradas agotadas.",
-  },
-  {
-    fecha: "Mayo",
-    anio: "2025",
-    evento: "Fiesta del Chamamé",
-    lugar: "Anfiteatro · Corrientes",
-    detalle: "Banda invitada en la grilla principal del festival.",
-  },
-];
+// Presentaciones destacadas. Mientras la lista esté vacía,
+// la sección muestra un mensaje de "agenda en preparación".
+export const shows: Show[] = [];
 
+// PENDIENTE: email y teléfono son de ejemplo.
 export const contacto = {
-  email: "contacto@laolv.com.ar",
-  telefono: "+54 9 11 0000-0000",
-  whatsapp: "5491100000000",
-  redes: [
-    { nombre: "Instagram", url: "https://instagram.com/" },
-    { nombre: "YouTube", url: "https://youtube.com/" },
-    { nombre: "Spotify", url: "https://open.spotify.com/" },
-  ],
+  email: "contacto@laolvidada.com.ar",
+  telefono: "+54 9 297 000-0000",
+  whatsapp: "5492970000000",
+  instagram: {
+    usuario: "@laolvidada.folk",
+    url: "https://www.instagram.com/laolvidada.folk",
+  },
 };

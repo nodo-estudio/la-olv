@@ -1,9 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
+import logo from "../../public/logo.png";
 
 const links = [
   { href: "#inicio", label: "Inicio" },
+  { href: "#integrantes", label: "Integrantes" },
   { href: "#shows", label: "Shows" },
   { href: "#contacto", label: "Contacto" },
 ];
@@ -23,22 +26,20 @@ export function Nav({ nombre }: { nombre: string }) {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         scrolleado || abierto
-          ? "bg-noche/90 backdrop-blur-md border-b border-crema/10"
+          ? "bg-negro/90 backdrop-blur-md border-b border-oro/20"
           : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 text-crema">
-        <a href="#inicio" className="font-display text-2xl tracking-tight">
-          {nombre}
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+        <a href="#inicio" className="flex items-center gap-3">
+          <Image src={logo} alt="" width={36} height={36} className="rounded-full" />
+          <span className="font-script text-3xl leading-none text-crema">{nombre}</span>
         </a>
 
         <ul className="hidden items-center gap-8 text-sm font-medium md:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <a
-                href={l.href}
-                className="opacity-80 transition hover:text-algarrobo hover:opacity-100"
-              >
+              <a href={l.href} className="text-crema/75 transition hover:text-brillo">
                 {l.label}
               </a>
             </li>
@@ -46,33 +47,39 @@ export function Nav({ nombre }: { nombre: string }) {
           <li>
             <a
               href="#contacto"
-              className="rounded-full bg-algarrobo px-5 py-2 text-noche transition hover:bg-crema"
+              className="rounded-full border border-oro px-5 py-2 text-brillo transition hover:bg-oro hover:text-negro"
             >
-              Contratar
+              Contratanos
             </a>
           </li>
         </ul>
 
         <button
           type="button"
-          className="md:hidden p-2 -mr-2"
+          className="-mr-2 p-2 md:hidden"
           aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={abierto}
           onClick={() => setAbierto((v) => !v)}
         >
-          <span className="block h-0.5 w-6 bg-crema transition" style={abierto ? { transform: "translateY(4px) rotate(45deg)" } : undefined} />
-          <span className="mt-1.5 block h-0.5 w-6 bg-crema transition" style={abierto ? { transform: "translateY(-4px) rotate(-45deg)" } : undefined} />
+          <span
+            className="block h-0.5 w-6 bg-crema transition"
+            style={abierto ? { transform: "translateY(4px) rotate(45deg)" } : undefined}
+          />
+          <span
+            className="mt-1.5 block h-0.5 w-6 bg-crema transition"
+            style={abierto ? { transform: "translateY(-4px) rotate(-45deg)" } : undefined}
+          />
         </button>
       </nav>
 
       {abierto && (
-        <ul className="flex flex-col gap-1 px-6 pb-6 text-crema md:hidden">
+        <ul className="flex flex-col px-6 pb-6 md:hidden">
           {links.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
                 onClick={() => setAbierto(false)}
-                className="block py-3 font-display text-3xl"
+                className="block py-3 font-display text-3xl text-crema"
               >
                 {l.label}
               </a>

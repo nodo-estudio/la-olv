@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Allura, Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
-  axes: ["SOFT", "opsz"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
 });
 
 const manrope = Manrope({
@@ -13,17 +14,23 @@ const manrope = Manrope({
   subsets: ["latin"],
 });
 
+const allura = Allura({
+  variable: "--font-allura",
+  subsets: ["latin"],
+  weight: "400",
+});
+
 export const metadata: Metadata = {
-  title: "La OLV · Folklore argentino",
+  title: "La Olvidada · Folklore desde Comodoro Rivadavia",
   description:
-    "La OLV: folklore argentino de raíz, con pulso de hoy. Conocé la banda, sus presentaciones y contratala para tu evento.",
+    "La Olvidada: folklore argentino con sonido moderno desde Comodoro Rivadavia, Chubut. Zambas, chacareras, cuecas, escondidos y gatos.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es-AR"
-      className={`${fraunces.variable} ${manrope.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${manrope.variable} ${allura.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">{children}</body>
     </html>
