@@ -43,9 +43,9 @@ export type Show = {
 // la sección muestra un mensaje de "agenda en preparación".
 export const shows: Show[] = [];
 
-// PENDIENTE: email y teléfono son de ejemplo.
+// PENDIENTE: el teléfono/WhatsApp es de ejemplo.
 export const contacto = {
-  email: "contacto@laolvidada.com.ar",
+  email: "laolvidadafolklore@gmail.com",
   telefono: "+54 9 297 000-0000",
   whatsapp: "5492970000000",
   instagram: {
